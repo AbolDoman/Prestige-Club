@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: prestige_match_db
+    environment:
+      POSTGRES_USER: prestige
+      POSTGRES_PASSWORD: prestige
+      POSTGRES_DB: prestige_match
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U prestige -d prestige_match"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
